@@ -12,7 +12,7 @@ from discord.ext import tasks
 from mcstatus import JavaServer
 
 # Все секреты и адреса задаются только через переменные окружения.
-BOT_TOKEN = os.getenv("BOT_TOKEN", "")
+BOT_TOKEN = os.getenv("")
 MC_SERVER = os.getenv("MC_SERVER", "")
 
 # RCON необязателен. Если используется, задайте все три переменные окружения.
