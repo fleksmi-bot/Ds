@@ -11,14 +11,14 @@ from discord import app_commands
 from discord.ext import tasks
 from mcstatus import JavaServer
 
-# === НАСТРОЙКИ (можно задать здесь или через переменные окружения на хостинге) ===
-BOT_TOKEN = os.getenv("BOT_TOKEN", "MTIwNTQ2OTg5OTA0OTE0MDI2NQ.GhtjpT.YhEDU59j5sfENJ8EOMcpyVOAcSRgBQsaPWh3NQ")
-MC_SERVER = os.getenv("MC_SERVER", "E-cov-7.folium.host:25505")
+# Все секреты и адреса задаются только через переменные окружения.
+BOT_TOKEN = os.getenv("BOT_TOKEN", "")
+MC_SERVER = os.getenv("MC_SERVER", "")
 
-# RCON-настройки (нужны для получения TPS, MSPT и RAM через Spark)
-RCON_HOST = os.getenv("RCON_HOST", "E-cov-7.folium.host")
-RCON_PORT = int(os.getenv("RCON_PORT", "25579"))
-RCON_PASSWORD = os.getenv("RCON_PASSWORD", "455433457")
+# RCON необязателен. Если используется, задайте все три переменные окружения.
+RCON_HOST = os.getenv("RCON_HOST", "")
+RCON_PORT = os.getenv("RCON_PORT", "")
+RCON_PASSWORD = os.getenv("RCON_PASSWORD", "")
 
 UPDATE_INTERVAL = int(os.getenv("UPDATE_INTERVAL", "120"))  # интервал в секундах
 DATA_FILE = Path(os.getenv("DATA_FILE", "status_messages.json"))
@@ -160,11 +160,12 @@ async def build_status_embed() -> discord.Embed:
     tps, mspt, ram_used, ram_max = "N/A", "N/A", "?", "?"
     players_text = None
 
-    if RCON_PASSWORD:
+    if RCON_HOST and RCON_PORT and RCON_PASSWORD:
         try:
-            health_out = await rcon_command(RCON_HOST, RCON_PORT, RCON_PASSWORD, "spark health")
+            rcon_port = int(RCON_PORT)
+            health_out = await rcon_command(RCON_HOST, rcon_port, RCON_PASSWORD, "spark health")
             tps, mspt, ram_used, ram_max = parse_spark_health(health_out)
-            list_out = await rcon_command(RCON_HOST, RCON_PORT, RCON_PASSWORD, "list")
+            list_out = await rcon_command(RCON_HOST, rcon_port, RCON_PASSWORD, "list")
             players_text = parse_rcon_list(list_out)
         except Exception as e:
             print(f"[StatusBot] RCON error: {e}")
@@ -287,5 +288,7 @@ async def status_command(interaction: discord.Interaction) -> None:
 
 if __name__ == "__main__":
     if not BOT_TOKEN.strip():
-        raise SystemExit("Укажите BOT_TOKEN в bot.py или в переменных окружения!")
+        raise SystemExit("Укажите BOT_TOKEN в переменных окружения!")
+    if not MC_SERVER.strip():
+        raise SystemExit("Укажите MC_SERVER в переменных окружения!")
     bot.run(BOT_TOKEN)
