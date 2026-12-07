@@ -1,0 +1,51 @@
+{
+  "bot": {
+    "discord_token": "ВСТАВЬТЕ_ВАШ_DISCORD_ТОКЕН",
+    "prefix": "/",
+    "status_command_name": "status",
+    "status_channel_id": 123456789012345678,
+    "error_channel_id": 123456789012345678,
+    "auto_update_seconds": 60,
+    "min_update_seconds": 10,
+    "state_file": "status_state.json"
+  },
+  "minecraft": {
+    "host": "play.example.com",
+    "port": 25565,
+    "timeout": 5,
+    "show_player_list": true,
+    "max_players_display": 25
+  },
+  "rcon": {
+    "enabled": true,
+    "host": "play.example.com",
+    "port": 25575,
+    "password": "ВАШ_RCON_ПАРОЛЬ",
+    "timeout": 5,
+    "tps_command": "tps",
+    "list_command": "list"
+  },
+  "fallback_metrics": {
+    "tps": "20.00",
+    "mspt": "50.0 ms",
+    "ram_used_gb": 14.6,
+    "ram_total_gb": 17.0
+  },
+  "embed": {
+    "title": "Server Status",
+    "color_online_hex": "#2ECC71",
+    "color_offline_hex": "#E74C3C",
+    "status_field_name": "Status",
+    "status_online_text": "✅ Online",
+    "status_offline_text": "❌ Offline",
+    "tps_field_name": "TPS",
+    "mspt_field_name": "MSPT (Tick Ping)",
+    "players_field_template": "Players Online ({online}/{max})",
+    "players_hidden_text": "Список игроков скрыт сервером",
+    "players_empty_text": "Никого нет на сервере",
+    "ram_field_name": "RAM",
+    "time_format": "Сегодня, в %H:%M",
+    "refresh_button_label": "🔄 Обновить статус",
+    "error_button_label": "⚠️ Ошибки"
+  }
+}
