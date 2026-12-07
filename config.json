@@ -1,0 +1,9 @@
+{
+  "token": "ВАШ_ТОКЕН_БОТА",
+  "admin_dm_id": 1108312202429091871,
+  "target_channel_id": null,
+  "link_reply_text": "Ссылка получена!",
+  "link_reaction": "👍",
+  "reply_to_links": true,
+  "react_to_links": true
+}
